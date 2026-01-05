@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { NavItem } from '@/types';
 
 const navItems: NavItem[] = [
@@ -30,31 +31,35 @@ export default function Header() {
               {item.name}
             </Link>
           ))}
+          <ThemeToggle />
           <Button>시작하기</Button>
         </nav>
 
         {/* 모바일 메뉴 */}
-        <Sheet>
-          <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-6 w-6" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent>
-            <div className="flex flex-col gap-4 pt-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="hover:text-primary text-lg font-medium transition-colors"
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <Button className="mt-4">시작하기</Button>
-            </div>
-          </SheetContent>
-        </Sheet>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <div className="flex flex-col gap-4 pt-8">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="hover:text-primary text-lg font-medium transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+                <Button className="mt-4">시작하기</Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

@@ -46,7 +46,7 @@ import { Separator } from '@/components/ui/separator';
 
 export default function ShowcasePage() {
   return (
-    <main className="container mx-auto py-10">
+    <main className="container mx-auto px-4 py-10 md:py-12 lg:py-16">
       <div className="space-y-6">
         <div>
           <h1 className="text-4xl font-bold">UI Components Showcase</h1>
@@ -56,7 +56,7 @@ export default function ShowcasePage() {
         </div>
 
         <Tabs defaultValue="buttons" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="mx-auto grid w-full max-w-2xl grid-cols-3">
             <TabsTrigger value="buttons">Buttons & Inputs</TabsTrigger>
             <TabsTrigger value="cards">Cards & Layouts</TabsTrigger>
             <TabsTrigger value="overlays">Overlays</TabsTrigger>
@@ -115,9 +115,17 @@ export default function ShowcasePage() {
                 <CardDescription>텍스트 입력 필드</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <Input placeholder="이메일을 입력하세요" type="email" />
-                <Input placeholder="비밀번호" type="password" />
-                <Input placeholder="비활성화됨" disabled />
+                <Input
+                  placeholder="이메일을 입력하세요"
+                  type="email"
+                  className="max-w-md"
+                />
+                <Input
+                  placeholder="비밀번호"
+                  type="password"
+                  className="max-w-md"
+                />
+                <Input placeholder="비활성화됨" disabled className="max-w-md" />
               </CardContent>
             </Card>
 
@@ -128,7 +136,11 @@ export default function ShowcasePage() {
                 <CardDescription>여러 줄 텍스트 입력</CardDescription>
               </CardHeader>
               <CardContent>
-                <Textarea placeholder="메시지를 입력하세요..." rows={4} />
+                <Textarea
+                  placeholder="메시지를 입력하세요..."
+                  rows={4}
+                  className="max-w-2xl"
+                />
               </CardContent>
             </Card>
 
@@ -140,7 +152,7 @@ export default function ShowcasePage() {
               </CardHeader>
               <CardContent>
                 <Select>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full max-w-sm">
                     <SelectValue placeholder="옵션을 선택하세요" />
                   </SelectTrigger>
                   <SelectContent>
@@ -279,7 +291,7 @@ export default function ShowcasePage() {
                       </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
-                      <Input placeholder="입력 필드" />
+                      <Input placeholder="입력 필드" className="max-w-md" />
                       <div className="flex justify-end gap-2">
                         <Button variant="outline">취소</Button>
                         <Button>확인</Button>

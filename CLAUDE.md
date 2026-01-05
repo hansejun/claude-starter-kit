@@ -46,6 +46,7 @@ Components are managed via `components.json` configuration:
 src/components/
 ├── ui/          # shadcn/ui components (auto-generated, do not manually create)
 ├── layout/      # Persistent layout components (Header, Footer)
+├── providers/   # React context providers (ThemeProvider)
 └── landing/     # Page-specific section components
 ```
 
@@ -57,7 +58,7 @@ src/components/
 
 ### Page Structure
 
-- **Home (`/`)**: Composed of 4 sections - Hero, Features, Testimonials, CTA (all in `src/components/landing/`)
+- **Home (`/`)**: Composed of 3 sections - Hero, Features, CTA (all in `src/components/landing/`)
 - **Showcase (`/showcase`)**: Client component demonstrating all installed UI components with tabs
 
 ### Git Hooks (Husky + lint-staged)
@@ -70,6 +71,31 @@ Pre-commit automatically runs:
 Configuration in `package.json` under `lint-staged` key.
 
 ## Important Technical Details
+
+### Theme System
+
+Uses `next-themes` for dark/light mode management:
+
+- **Provider**: `ThemeProvider` in `src/components/providers/theme-provider.tsx` (wraps app in `app/layout.tsx`)
+- **Toggle Component**: `ThemeToggle` in `src/components/layout/theme-toggle.tsx` (Moon/Sun icon in header)
+- **Configuration**: Theme colors defined in `src/app/globals.css` using CSS variables
+- **SSR**: Mounted state check prevents hydration mismatches
+
+Toggle component uses `next-themes` hook:
+
+```typescript
+const { theme, setTheme } = useTheme();
+```
+
+### MCP (Model Context Protocol) Servers
+
+Configured in `.mcp.json` for Claude Code integration:
+
+- `context7`: Documentation and code examples lookup
+- `executeautomation-playwright-server`: Browser automation and testing
+- `sequential-thinking`: Multi-step reasoning support
+
+MCP servers enhance Claude Code's capabilities with external tools and data sources.
 
 ### Import Aliases (tsconfig.json)
 
@@ -89,11 +115,11 @@ Shared types live in `src/types/index.ts`:
 
 - `NavItem`: Navigation menu items
 - `Feature`: Feature card data structure
-- `Testimonial`: User testimonial data
 
 ### Client vs Server Components
 
 - Default: Server Components
 - `'use client'` directive used for:
-  - Interactive components (Header with Sheet/mobile menu)
+  - Interactive components (Header with mobile menu)
+  - Theme management (ThemeProvider, ThemeToggle)
   - Showcase page (uses Dialog, Sheet, Tabs)
